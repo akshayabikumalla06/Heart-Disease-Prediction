@@ -1,0 +1,44 @@
+
+#include<stdio.h>
+#include<stdlib.h>
+#include <string.h>
+#define NAME_SIZE 50
+typedef struct
+{
+char name[NAME_SIZE];
+int age;
+float grade;
+}Student;
+int main()
+{
+Student *students = NULL;
+int count = 0;
+char choice; do 
+{
+students = (Student *)realloc(students, (count + 1) * sizeof(Student));
+if (students == NULL)
+{
+printf("Memory allocation failed!\n");
+return 1;
+}
+printf("\nEnter Student %d Details:\n", count + 1);
+printf("Name: ");
+scanf(" %[^\n]", students[count].name);
+printf("Age: ");
+scanf("%d", &students[count].age);
+printf("Grade: ");
+scanf("%f", &students[count].grade);
+count++;
+printf("Do you want to add another student? (y/n): ");
+scanf(" %c", &choice);
+}
+while (choice == 'y' || choice == 'Y');
+printf("\nList of Students:\n");
+for (int i = 0; i < count; i++)
+{
+printf("Student %d: Name: %s, Age: %d, Grade: %.2f\n", i + 1, students[i].name, students[i].age, students[i].grade);
+}
+free(students);
+printf("\nMemory freed. Program terminated successfully.\n");
+return 0;
+}
